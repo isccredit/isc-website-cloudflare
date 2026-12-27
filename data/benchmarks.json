@@ -5,6 +5,18 @@
   "streakStart": "2025-06",
   "records": [
     {
+      "month": "2026-11",
+      "isc": 1.0,
+      "industry": 24.2,
+      "rank": 1
+    },
+    {
+      "month": "2026-10",
+      "isc": 1.1,
+      "industry": 25.6,
+      "rank": 1
+    },
+    {
       "month": "2026-09",
       "isc": 0.7,
       "industry": 26.6,
