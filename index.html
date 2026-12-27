@@ -2282,20 +2282,28 @@
 .hp .rating{display:flex;align-items:center;gap:.75rem;font-size:.9rem;color:rgba(255,255,255,.78)}
 .hp .stars{color:var(--hp-gold);letter-spacing:2px}
 .hp .rating b{color:#fff}
-.hp .ta-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:2rem;display:flex;flex-direction:column;gap:1.35rem}
-.hp .ta-label{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
-.hp .ta-lead{font-family:var(--fd);font-size:1.6rem;line-height:1.25;color:#fff}
+.hp .ta-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:2rem;display:flex;flex-direction:column;gap:1.35rem;text-align:center}
+.hp .ta-label{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.hp .ta-lead{font-family:var(--fd);font-size:1.75rem;line-height:1.25;color:#fff}
 .hp .ta-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
-.hp .ta-tile{display:flex;flex-direction:column;gap:.35rem;padding:1.5rem;border-radius:10px;container-type:inline-size}
+.hp .ta-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;padding:1.4rem 1rem;border-radius:10px;container-type:inline-size;min-width:0}
 .hp .ta-isc{background:var(--hp-gold);color:var(--hp-ink)}
-.hp .ta-ind{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.72)}
-.hp .ta-who{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.hp .ta-day{font-family:var(--fd);font-size:2.5rem;font-size:min(2.5rem,25cqi);font-weight:700;line-height:1.05;margin-top:.5rem;white-space:nowrap;overflow-wrap:normal}
-.hp .ta-time{font-size:1.1rem;font-weight:700}
-.hp .ta-dur{font-size:.8rem;margin-top:.35rem}
-.hp .ta-isc .ta-dur{color:#3d3212}
-.hp .ta-ind .ta-dur{color:rgba(255,255,255,.58)}
-.hp .ta-src{padding-top:1rem;border-top:1px solid rgba(255,255,255,.12);font-size:.75rem;line-height:1.6;color:rgba(255,255,255,.6)}
+.hp .ta-ind{background:#293444;border:1px solid rgba(255,255,255,.14);color:#f0f2f5}
+.hp .ta-who{display:flex;align-items:center;justify-content:center;min-height:2.5em;font-size:.75rem;font-weight:700;line-height:1.25;letter-spacing:.08em;text-transform:uppercase;text-align:center}
+.hp .ta-duration{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:.15rem .35rem;line-height:1;margin:.25rem 0 .15rem}
+.hp .ta-count{font-family:var(--fd);font-weight:700;font-size:3.2rem;font-size:clamp(2rem,33cqi,3.2rem);letter-spacing:-.035em;line-height:1}
+.hp .ta-unit{font-size:1.05rem;font-weight:700;line-height:1.2}
+.hp .ta-icon{display:block;width:34px;height:34px;position:relative;margin:.25rem 0 .1rem;flex:none;box-sizing:border-box}
+.hp .ta-isc .ta-icon{color:var(--hp-ink)}
+.hp .ta-ind .ta-icon{color:#d4d8df}
+.hp .ta-clock{border:2px solid currentColor;border-radius:50%}
+.hp .ta-clock::before,.hp .ta-clock::after{content:"";position:absolute;background:currentColor;border-radius:3px;left:50%;top:50%;transform-origin:0 0}
+.hp .ta-clock::before{width:2px;height:10px;transform:translate(-1px,-10px)}
+.hp .ta-clock::after{width:9px;height:2px;transform:translate(-1px,-1px) rotate(25deg)}
+.hp .ta-calendar{height:32px;margin-top:.35rem;border:2px solid currentColor;border-radius:5px}
+.hp .ta-calendar::before{content:"";position:absolute;left:0;right:0;top:7px;border-top:2px solid currentColor}
+.hp .ta-calendar::after{content:"";position:absolute;left:7px;top:-5px;width:2px;height:9px;border-radius:2px;background:currentColor;box-shadow:14px 0 currentColor}
+.hp .ta-src{padding-top:1rem;border-top:1px solid rgba(255,255,255,.12);font-size:.75rem;line-height:1.6;color:rgba(255,255,255,.74)}
 
 /* ---- client logos ---- */
 .hp .logos{padding:2.25rem 0;border-bottom:1px solid var(--hp-line)}
@@ -2491,10 +2499,12 @@
   .hp .btns{flex-direction:column;align-items:stretch}
   .hp .btn{width:100%}
   .hp .ta-card{padding:1.25rem;gap:1rem}
-  .hp .ta-lead{font-size:1.25rem}
-  .hp .ta-tile{padding:1rem}
-  .hp .ta-day{font-size:1.75rem;font-size:min(1.75rem,25cqi)}
-  .hp .ta-time{font-size:.95rem}
+  .hp .ta-lead{font-size:1.4rem}
+  .hp .ta-tiles{gap:.6rem}
+  .hp .ta-tile{padding:1rem .6rem}
+  .hp .ta-who{font-size:.69rem;letter-spacing:.04em}
+  .hp .ta-unit{font-size:.9rem}
+  .hp .ta-icon{transform:scale(.92)}
   .hp .logo-row{gap:1.4rem}
   .hp .lg-eqx{height:44px}.hp .lg-amt{height:36px}.hp .lg-cvy{height:22px}
   .hp .prow{grid-template-columns:34px minmax(0,1fr) 20px;padding:1.1rem 0}
@@ -2666,7 +2676,7 @@ footer .footer-contact a:hover,footer .fc-col a:hover,footer .footer-col a:hover
   <div class="wrap grid2">
     <div class="stack">
       <p class="eyebrow">Family-owned since 1989</p>
-      <h1 id="hp-h1">Mortgage credit reporting that measures itself.</h1>
+      <h1 id="hp-h1">The mortgage credit reporting agency that measures itself.</h1>
       <p class="lead">Tri-merge credit reports, AUS soft pulls, supplements, rapid rescores and verifications for mortgage brokers and lenders. We publish our supplement turnaround numbers every month, so you do not have to take our word for it.</p>
       <div class="btns">
         <a class="btn btn-gold" href="/contact/">Get started today &rarr;</a>
@@ -2675,26 +2685,24 @@ footer .footer-contact a:hover,footer .fc-col a:hover,footer .footer-col a:hover
       <p class="wp-callout"><span class="badge-new">NEW</span><b>ISC Waypoint</b> &middot; a monthly Credit Operations Review of your own ordering. <a href="/waypoint/">See what it shows &rarr;</a></p>
       <p class="rating"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span><b>5.0</b> &middot; 200+ Google reviews</span></p>
     </div>
-    <div class="ta-card" aria-label="Supplement turnaround, six-month average">
+    <div class="ta-card" role="group" aria-label="Supplement turnaround, six-month average">
       <div>
         <p class="ta-label">Supplement turnaround, six-month average</p>
-        <p class="ta-lead" style="margin-top:.4rem">Example: order a supplement at 9:00 AM Monday. Based on historical averages:</p>
+        <p class="ta-lead" id="hp-ta-lead" style="margin-top:.4rem">Same service. Less waiting.</p>
       </div>
       <div class="ta-tiles">
         <div class="ta-tile ta-isc">
-          <span class="ta-who">ISC</span>
-          <span class="ta-day" id="hp-ta-isc-day">Monday</span>
-          <span class="ta-time" id="hp-ta-isc-time">by 9:54 AM</span>
-          <span class="ta-dur" id="hp-ta-isc-dur">about 1 hour</span>
+          <span class="ta-icon ta-clock" aria-hidden="true"></span>
+          <span class="ta-who">ISC Credit</span>
+          <span class="ta-duration"><span class="ta-count" id="hp-ta-isc-count">1</span> <span class="ta-unit" id="hp-ta-isc-unit">hour</span></span>
         </div>
         <div class="ta-tile ta-ind">
+          <span class="ta-icon ta-calendar" aria-hidden="true"></span>
           <span class="ta-who">Industry average</span>
-          <span class="ta-day" id="hp-ta-ind-day">Tuesday</span>
-          <span class="ta-time" id="hp-ta-ind-time">by 10:48 AM</span>
-          <span class="ta-dur" id="hp-ta-ind-dur">about 26 hours</span>
+          <span class="ta-duration"><span class="ta-count" id="hp-ta-ind-count">26</span> <span class="ta-unit" id="hp-ta-ind-unit">hours</span></span>
         </div>
       </div>
-      <p class="ta-src"><span id="hp-ta-src">ISC averaged 0.9 hours against a 25.8-hour industry average, June to November 2026, MeridianLink Industry Benchmark, which reports supplements as trade turnaround.</span><br>Simple average of published monthly figures. Individual turnaround varies by request.</p>
+      <p class="ta-src"><span id="hp-ta-src">Approximate averages, June to November 2026.</span><br>Source: MeridianLink Industry Benchmark (trade turnaround). Individual turnaround varies by request.</p>
     </div>
   </div>
 </section>
@@ -3096,21 +3104,20 @@ footer .footer-contact a:hover,footer .fc-col a:hover,footer .footer-col a:hover
     if (!(isc > 0) || !(ind > 0)) return;
     var first = win[0].month, last = win[n - 1].month;
     var fd = ym(first), ld = ym(last);
-    var period = FULL[fd.m] + ' to ' + FULL[ld.m] + ' ' + ld.y;
+    var period = FULL[fd.m] + (fd.y !== ld.y ? ' ' + fd.y : '') + ' to ' + FULL[ld.m] + ' ' + ld.y;
 
-    // Monday 9:00 AM plus the average, as a clock
-    var clock = function (hours) {
-      var mins = Math.round(hours * 60) + 9 * 60;
-      var day = Math.floor(mins / 1440), m = mins % 1440, h = Math.floor(m / 60), mm = m % 60;
-      var names = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-      var ap = h >= 12 ? 'PM' : 'AM', h12 = ((h + 11) % 12) + 1;
-      return { day: names[day % 7], time: 'by ' + h12 + ':' + String(mm).padStart(2, '0') + ' ' + ap };
+    // Rounded comparison at a glance; use minutes for averages below half an hour.
+    var duration = function (hours) {
+      var minutes = hours < 0.5;
+      var count = Math.max(1, Math.round(hours * (minutes ? 60 : 1)));
+      var unit = minutes ? 'minute' : 'hour';
+      return { count: String(count), unit: unit + (count === 1 ? '' : 's') };
     };
-    var a = clock(isc), b = clock(ind);
-    var about = function (h) { var r = Math.round(h); return 'about ' + r + (r === 1 ? ' hour' : ' hours'); };
-    set('hp-ta-isc-day', a.day); set('hp-ta-isc-time', a.time); set('hp-ta-isc-dur', about(isc));
-    set('hp-ta-ind-day', b.day); set('hp-ta-ind-time', b.time); set('hp-ta-ind-dur', about(ind));
-    set('hp-ta-src', 'ISC averaged ' + isc.toFixed(1) + ' hours against a ' + ind.toFixed(1) + '-hour industry average, ' + period + ', MeridianLink Industry Benchmark, which reports supplements as trade turnaround.');
+    var a = duration(iscRaw), b = duration(indRaw);
+    set('hp-ta-isc-count', a.count); set('hp-ta-isc-unit', a.unit);
+    set('hp-ta-ind-count', b.count); set('hp-ta-ind-unit', b.unit);
+    set('hp-ta-lead', iscRaw < indRaw && (a.count !== b.count || a.unit !== b.unit) ? 'Same service. Less waiting.' : 'Average supplement turnaround.');
+    set('hp-ta-src', 'Approximate averages, ' + period + '.');
 
     // Shorter turnaround, calculated from the unrounded monthly averages.
     var improvement = 100 * (1 - iscRaw / indRaw);
