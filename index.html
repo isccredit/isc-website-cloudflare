@@ -2273,12 +2273,10 @@
 
 /* ---- hero ---- */
 .hp .hero2{padding:5.5rem 0 6rem}
-.hp .hero2 h1{font-size:3.75rem !important;font-weight:700;line-height:1.06;letter-spacing:-.02em;color:#fff}
+.hp .hero2 h1{font-size:3.2rem !important;font-weight:700;line-height:1.12;letter-spacing:-.02em;color:#fff}
 .hp .hero2 .eyebrow{color:var(--hp-gold)}
-.hp .wp-callout{padding:.8rem 1rem;border:1px solid rgba(240,185,66,.32);background:rgba(240,185,66,.10);border-radius:6px;font-size:.9rem;line-height:1.55;color:rgba(255,255,255,.84)}
-.hp .wp-callout b{color:#fff}
-.hp .wp-callout a{color:var(--hp-gold);font-weight:700}
-.hp .badge-new{display:inline-block;background:var(--hp-gold);color:var(--hp-ink);font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:3px 7px;border-radius:2px;margin-right:.5rem;vertical-align:1px}
+.hp .hero2 .stack{gap:1.3rem}
+.hp .hero2 .lead{max-width:42ch}
 .hp .rating{display:flex;align-items:center;gap:.75rem;font-size:.9rem;color:rgba(255,255,255,.78)}
 .hp .stars{color:var(--hp-gold);letter-spacing:2px}
 .hp .rating b{color:#fff}
@@ -2469,7 +2467,7 @@
 /* ---- responsive ---- */
 @media (max-width:1100px){
   .hp .wrap{padding:0 1.5rem}
-  .hp .hero2 h1{font-size:3.1rem !important}
+  .hp .hero2 h1{font-size:2.65rem !important}
   .hp .grid2{gap:2.75rem}
   .hp .prod{grid-template-columns:260px minmax(0,1fr);gap:3rem}
   .hp .prow{grid-template-columns:40px minmax(0,1fr) 20px;gap:.25rem 1rem}
@@ -2493,7 +2491,8 @@
 @media (max-width:600px){
   .hp .wrap{padding:0 1rem}
   .hp .sec{padding:3.25rem 0}
-  .hp .hero2 h1{font-size:2.4rem !important}
+  .hp .hero2 h1{font-size:2.15rem !important}
+  .hp .hero2 .stack{gap:1.1rem}
   .hp .h2,.hp .close .h2{font-size:1.75rem}
   .hp .wp-h{font-size:3rem}
   .hp .btns{flex-direction:column;align-items:stretch}
@@ -2677,12 +2676,11 @@ footer .footer-contact a:hover,footer .fc-col a:hover,footer .footer-col a:hover
     <div class="stack">
       <p class="eyebrow">Family-owned since 1989</p>
       <h1 id="hp-h1">The mortgage credit reporting agency that measures itself.</h1>
-      <p class="lead">Tri-merge credit reports, AUS soft pulls, supplements, rapid rescores and verifications for mortgage brokers and lenders. We publish our supplement turnaround numbers every month, so you do not have to take our word for it.</p>
+      <p class="lead">Mortgage credit solutions for brokers and lenders. Backed by measurable performance and real people.</p>
       <div class="btns">
         <a class="btn btn-gold" href="/contact/">Get started today &rarr;</a>
         <a class="btn btn-ghost-light" href="/contact/?topic=fee-schedule">Request our fee schedule</a>
       </div>
-      <p class="wp-callout"><span class="badge-new">NEW</span><b>ISC Waypoint</b> &middot; a monthly Credit Operations Review of your own ordering. <a href="/waypoint/">See what it shows &rarr;</a></p>
       <p class="rating"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span><b>5.0</b> &middot; 200+ Google reviews</span></p>
     </div>
     <div class="ta-card" role="group" aria-label="Supplement turnaround, six-month average">
