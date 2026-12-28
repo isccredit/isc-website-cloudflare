@@ -134,3 +134,84 @@ test('lead: provider error details withheld',async()=>{await mock([verification(
 test('lead: failed transport dispatch has no automatic retry or success redirect',async()=>{await mock([verification(true),{match:u=>u===resend,response:()=>{throw Error('fixture network error')}}],async calls=>{
  const r=await submit({request:req('/api/submit',lead),env});assert.equal(r.status,503);assert.equal(r.headers.get('location'),null);assert.equal(calls.length,2);
 })});
+
+// The receipt is advisory and independent from the current email body/redirect.
+const intakeEnv={...env,ISC_INTAKE_METADATA_ENABLED:'true'};
+const receiptPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+async function checkIntake(request,form,expectedEnv='production',verified='www.isccredit.com'){
+ let result;
+ await mock([verifyHost(verified),email(true)],async calls=>{
+  const response=await submit({request,env:intakeEnv});
+  assert.equal(response.status,303);assert.equal(calls.length,2);
+  const payload=JSON.parse(calls[1].body);
+  const h=payload.headers;
+  assert.deepEqual(Object.keys(h).sort(),['X-ISC-Intake-Environment','X-ISC-Intake-Form-Hint','X-ISC-Intake-Receipt','X-ISC-Intake-Version']);
+  assert.equal(h['X-ISC-Intake-Version'],'1');
+  assert.match(h['X-ISC-Intake-Receipt'],receiptPattern);
+  assert.equal(h['X-ISC-Intake-Form-Hint'],form);
+  assert.equal(h['X-ISC-Intake-Environment'],expectedEnv);
+  assert.ok(!JSON.stringify(h).includes('fixture'));
+  assert.equal(payload.to,'sales@isccredit.com');
+  assert.equal(payload.from,'ISC Website Forms <noreply@isccredit.com>');
+  assert.ok(!payload.text.includes('fixture-token'));
+  result=payload;
+ });
+ return result;
+}
+test('intake: homepage hint and no email-body changes',async()=>{
+ const r=await checkIntake(leadRequest('www.isccredit.com',lead,base+'/'),'home');
+ assert.equal(r.subject,'New Lead Notification - Synthetic Test');
+ assert.equal(r.text,'You have received a new website form submission.\n\nNAME: Synthetic Test\nEMAIL: fixture@example.invalid\nCOMPANY: Synthetic Company\n');
+});
+test('intake: contact hint omits referrer query',()=>checkIntake(leadRequest('www.isccredit.com',contact,base+'/contact/?private=fixture'),'contact'));
+test('intake: lender hint omits raw notes',()=>checkIntake(leadRequest('www.isccredit.com',lender,base+'/lender-solutions/'),'lender'));
+test('intake: no referrer is unknown even with lender fields',()=>checkIntake(leadRequest('www.isccredit.com',lender),'unknown'));
+test('intake: invalid referrer is unknown',()=>checkIntake(leadRequest('www.isccredit.com',contact,'not a URL'),'unknown'));
+test('intake: external referrer is unknown',()=>checkIntake(leadRequest('www.isccredit.com',lead,'https://example.invalid/contact/'),'unknown'));
+test('intake: unrelated path is unknown',()=>checkIntake(leadRequest('www.isccredit.com',lead,base+'/products/'),'unknown'));
+test('intake: mixed lender and contact fields are unknown',()=>checkIntake(leadRequest('www.isccredit.com',{...lender,message:'Synthetic'},base+'/lender-solutions/'),'unknown'));
+test('intake: contact fields on home path are unknown',()=>checkIntake(leadRequest('www.isccredit.com',contact,base+'/'),'unknown'));
+test('intake: homepage referral on contact path is unknown',()=>checkIntake(leadRequest('www.isccredit.com',{...lead,'referral-source':'Google search'},base+'/contact/'),'unknown'));
+test('intake: preview is marked separately',()=>{
+ const host='fixture-branch.isc-website-cloudflare.pages.dev';
+ return checkIntake(leadRequest(host,contact,'https://'+host+'/contact/'),'contact','preview',host);
+});
+test('intake: apex production host stays production',()=>checkIntake(leadRequest('isccredit.com',contact,'https://isccredit.com/contact/'),'contact','production','isccredit.com'));
+test('intake: fresh submissions get different opaque references',async()=>{
+ const one=await checkIntake(leadRequest('www.isccredit.com',lead,base+'/'),'home');
+ const two=await checkIntake(leadRequest('www.isccredit.com',lead,base+'/'),'home');
+ assert.notEqual(one.headers['X-ISC-Intake-Receipt'],two.headers['X-ISC-Intake-Receipt']);
+});
+test('intake: visitor cannot supply a receipt via a form field',async()=>{
+ await mock([],async()=>{
+  const r=await submit({request:leadRequest('www.isccredit.com',{...lead,'X-ISC-Intake-Receipt':'fixture'},base+'/'),env});
+  assert.equal(r.status,400);
+ });
+});
+test('intake: UUID generation failure does not interrupt email',async()=>{
+ const original=crypto.randomUUID;
+ try {
+  Object.defineProperty(crypto,'randomUUID',{value:()=>{throw new Error('fixture unavailable')},configurable:true});
+  await mock([verification(true),email(true)],async calls=>{
+   const r=await submit({request:leadRequest('www.isccredit.com',lead,base+'/'),env:intakeEnv});
+   assert.equal(r.status,303);assert.equal(JSON.parse(calls[1].body).headers,undefined);
+  });
+ } finally {Object.defineProperty(crypto,'randomUUID',{value:original,configurable:true});}
+});
+
+for(const setting of [undefined,'false']){
+ test('intake: default-off metadata preserves original email ('+String(setting)+')',async()=>{
+  const disabled={...env};
+  if(setting!==undefined) disabled.ISC_INTAKE_METADATA_ENABLED=setting;
+  await mock([verification(true),email(true)],async calls=>{
+   const r=await submit({request:leadRequest('www.isccredit.com',lead,base+'/'),env:disabled});
+   assert.equal(r.status,303);
+   assert.deepEqual(JSON.parse(calls[1].body),{
+    from:'ISC Website Forms <noreply@isccredit.com>',
+    to:'sales@isccredit.com',
+    subject:'New Lead Notification - Synthetic Test',
+    text:'You have received a new website form submission.\n\nNAME: Synthetic Test\nEMAIL: fixture@example.invalid\nCOMPANY: Synthetic Company\n'
+   });
+  });
+ });
+}

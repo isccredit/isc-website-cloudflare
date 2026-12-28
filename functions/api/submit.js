@@ -40,6 +40,34 @@ function redirectDestination(request, data) {
   destination.searchParams.set('success', 'true');
   return destination.toString();
 }
+// Receipt metadata is advisory only. Never use visitor-controlled source fields
+// or referrer claims as proof of business identity or approval to write to CRM.
+function intakeHeaders(request, data) {
+  const url = new URL(request.url);
+  let form = 'unknown';
+  try {
+    const ref = new URL(request.headers.get('Referer') || '');
+    if (ref.origin === url.origin) {
+      const path = normalizePath(ref.pathname);
+      const lenderFields = ['company-name', 'contact-name', 'lender-type', 'monthly-volume',
+        'los-platform', 'products-needed', 'start-date', 'notes'];
+      const hasLenderFields = lenderFields.some(key => data.has(key));
+      const hasStandardFields = ['name', 'company', 'inquiry-type', 'referral-source', 'message']
+        .some(key => data.has(key));
+      if (path === '/' && !hasLenderFields && !data.has('inquiry-type')) form = 'home';
+      if (path === '/contact/' && !hasLenderFields && !data.has('referral-source')) form = 'contact';
+      if (path === '/lender-solutions/' && data.has('contact-name') && !hasStandardFields) form = 'lender';
+    }
+  } catch { /* Missing or invalid attribution is not a mail delivery failure. */ }
+  // All header values are server-generated or fixed enums. No contact details,
+  // raw referrer, tracking parameters or verification tokens are copied here.
+  return {
+    'X-ISC-Intake-Version': '1',
+    'X-ISC-Intake-Receipt': crypto.randomUUID(),
+    'X-ISC-Intake-Form-Hint': form,
+    'X-ISC-Intake-Environment': PAGES_HOST.test(url.hostname) ? 'preview' : 'production'
+  };
+}
 async function boundedFormData(request) {
   const type = request.headers.get('Content-Type') || '';
   if (!/^(?:multipart\/form-data|application\/x-www-form-urlencoded)(?:;|$)/i.test(type)) {
@@ -120,6 +148,11 @@ export async function onRequestPost({ request, env }) {
     subject: 'New Lead Notification - ' + (data.get('name') || data.get('contact-name')),
     text: emailBody
   };
+  // Keep existing email recipient, subject, body and success contract unchanged.
+  // Fail open on metadata generation only; do not retry a failed email dispatch.
+  if (env.ISC_INTAKE_METADATA_ENABLED === 'true') {
+    try { resendPayload.headers = intakeHeaders(request, data); } catch { /* Existing mail remains usable. */ }
+  }
   try {
     const delivery = await fetch('https://api.resend.com/emails', {
       method: 'POST',
